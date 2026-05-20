@@ -1,27 +1,82 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    --bg-base: #111110;
+    --bg-surface: #1A1A18;
+    --bg-elevated: #242422;
+    --accent-color: #F5C000;
+    --accent-hover-color: #C99800;
+    --text-primary-color: #F2F0EB;
+    --text-muted-color: #888880;
+    --text-dim-color: #555552;
+    --border-subtle: rgba(242, 240, 235, 0.08);
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+    /* shadcn tokens — dark theme */
+    --background: #111110;
+    --foreground: #F2F0EB;
+    --card: #1A1A18;
+    --card-foreground: #F2F0EB;
+    --popover: #1A1A18;
+    --popover-foreground: #F2F0EB;
+    --primary: #F5C000;
+    --primary-foreground: #111110;
+    --secondary: #1A1A18;
+    --secondary-foreground: #F2F0EB;
+    --muted: #242422;
+    --muted-foreground: #888880;
+    --accent: #1A1A18;
+    --accent-foreground: #F2F0EB;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: rgba(242, 240, 235, 0.08);
+    --input: rgba(242, 240, 235, 0.08);
+    --ring: #F5C000;
+    --radius: 0.5rem;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #111110;
+    color: #F2F0EB;
+  }
+
+  ::selection {
+    background-color: #F5C000;
+    color: #111110;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5C000;
+    outline-offset: 3px;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  .bg-bg-base    { background-color: #111110; }
+  .bg-bg-surface { background-color: #1A1A18; }
+  .bg-bg-elevated{ background-color: #242422; }
+
+  .text-text-primary { color: #F2F0EB; }
+  .text-text-muted   { color: #888880; }
+  .text-text-dim     { color: #555552; }
+  .text-accent       { color: #F5C000; }
+
+  .border-accent-subtle { border-color: rgba(245, 192, 0, 0.25); }
 }
